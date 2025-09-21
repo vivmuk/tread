@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tread Bike Assignment System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Tread Bike Assignment System</h1>
+            <p>Upload participant data and assign bikes visually</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-card">
+                <h2>Upload Participant Data</h2>
+                <div class="upload-options">
+                    <div class="upload-option">
+                        <label for="excel-upload" class="upload-label">
+                            <div class="upload-icon">📊</div>
+                            <span>Upload Excel/CSV File</span>
+                            <small>(.xlsx, .xls, .csv files with Name and Bike Number columns)</small>
+                        </label>
+                        <input type="file" id="excel-upload" accept=".xlsx,.xls,.csv" hidden>
+                    </div>
+                    
+                    <div class="upload-option">
+                        <label for="image-upload" class="upload-label">
+                            <div class="upload-icon">📱</div>
+                            <span>Upload Screenshot</span>
+                            <small>Take a photo of your participant list and upload it here<br>
+                            <em>Tip: Phone (Volume + Power) | PC (Windows + Shift + S) | Mac (Cmd + Shift + 4)</em></small>
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                    </div>
+                </div>
+                
+                <div class="manual-entry">
+                    <h3>Or Enter Manually</h3>
+                    <div class="manual-inputs">
+                        <input type="text" id="participant-name" placeholder="Participant Name">
+                        <input type="number" id="bike-number" placeholder="Bike Number (1-38)" min="1" max="38">
+                        <button id="add-participant" class="btn-primary">Add Participant</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="participants-panel">
+                <h2>Participants</h2>
+                <div class="participants-list" id="participants-list">
+                    <!-- Participants will be populated here -->
+                </div>
+                <div class="panel-actions">
+                    <button id="auto-assign" class="btn-secondary">Auto Assign</button>
+                    <button id="clear-all" class="btn-danger">Clear All</button>
+                </div>
+            </div>
+
+            <div class="bike-layout">
+                <div class="class-info">
+                    <div class="class-details">
+                        <p id="instructor">Kerry O'Connor</p>
+                        <p id="class-time">Sunday, September 21, 2025 8:30 AM</p>
+                    </div>
+                </div>
+
+                <div class="instructor-position">
+                    <div class="instructor-icon">👤</div>
+                </div>
+
+                <div class="bikes-grid" id="bikes-grid">
+                    <!-- Bikes will be generated here -->
+                </div>
+
+                <div class="layout-actions">
+                    <button id="print-layout" class="btn-primary">Print Layout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
